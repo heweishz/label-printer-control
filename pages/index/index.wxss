@@ -41,6 +41,23 @@ page {
   background: #f0f8ff;
   border-radius: 4px;
   border: 1px solid #0497ff;
+  margin-right: 8px;
+}
+
+.reconnect-btn {
+  color: #28a745;
+  font-weight: bold;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+  border-radius: 4px;
+  border: 1px solid #28a745;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.reconnect-btn:active {
+  transform: scale(0.95);
+  background: linear-gradient(135deg, #c3e6cb, #b8dcc4);
 }
 
 /* 连接状态样式 */
@@ -102,28 +119,6 @@ page {
   border-radius: 8px;
   padding: 20px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.instruction-title {
-  font-size: 18px;
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 16px;
-  padding-left: 12px;
-  border-left: 4px solid #0497ff;
-}
-
-.instruction-content {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.instruction-text {
-  font-size: 14px;
-  color: #666;
-  line-height: 1.5;
-  padding-left: 8px;
 }
 
 .test-request-btn {
@@ -412,4 +407,95 @@ page {
 .order-card:hover {
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* 已知设备列表样式 */
+.known-devices-section {
+  margin-top: 20px;
+  background: linear-gradient(135deg, #f8fff8, #ffffff);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(40, 167, 69, 0.1);
+  border: 1px solid rgba(40, 167, 69, 0.1);
+}
+
+.known-devices-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #28a745;
+  margin-bottom: 16px;
+  padding-left: 16px;
+  border-left: 5px solid #28a745;
+  background: linear-gradient(90deg, rgba(40, 167, 69, 0.1), transparent);
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-radius: 0 8px 8px 0;
+}
+
+.device-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(40, 167, 69, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.device-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.device-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.device-blename {
+  font-size: 14px;
+  color: #666;
+  font-family: monospace;
+}
+
+.device-status {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #e9ecef;
+  color: #6c757d;
+  align-self: flex-start;
+}
+
+.device-status.default-device {
+  background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+  color: #0c5460;
+  border: 1px solid #17a2b8;
+}
+
+.last-connected {
+  font-size: 11px;
+  color: #999;
+}
+
+.connect-device-btn {
+  background: linear-gradient(135deg, #28a745, #218838);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+  transition: all 0.3s ease;
+}
+
+.connect-device-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 4px rgba(40, 167, 69, 0.4);
 }

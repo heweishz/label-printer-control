@@ -7,6 +7,8 @@
         </view>
         <text bindtap="goBle"
             class="blueconnect">{{blename ? "断开连接" : "蓝牙连接"}}</text>
+        <text wx:if="{{!connectionStatus && lastConnectedDevice}}" bindtap="reconnectToLastDevice"
+            class="reconnect-btn">快速重连</text>
     </view>
     
     <!-- 连接状态显示 -->
@@ -24,23 +26,46 @@
             <view class="status-item">
                 <text class="status-label">连接状态:</text>
                 <text class="status-value {{connectionStatus ? 'connected' : 'disconnected'}}">
-                    {{connectionStatus ? '已连接' : '未连接'}}
+                    {{autoConnecting ? '自动连接中...' : (connectionStatus ? '已连接' : '未连接')}}
                 </text>
+            </view>
+            <view wx:if="{{lastConnectedDevice}}" class="status-item">
+                <text class="status-label">历史设备:</text>
+                <text class="status-value">{{lastConnectedDevice.blename}}</text>
+            </view>
+            <view wx:if="{{knownDevices.length > 0}}" class="status-item">
+                <text class="status-label">已知设备:</text>
+                <text class="status-value">{{knownDevices.length}} 台设备</text>
             </view>
         </view>
     </view>
 
-    <!-- 操作说明 -->
-    <view class="instruction-section">
-        <view class="instruction-title">使用说明</view>
-        <view class="instruction-content">
-            <text class="instruction-text">1. 点击"蓝牙连接"按钮开始扫描设备</text>
-            <text class="instruction-text">2. 在设备列表中选择要连接的蓝牙设备</text>
-            <text class="instruction-text">3. 连接成功后可以查看设备信息</text>
-            <text class="instruction-text">4. 点击"断开连接"可以断开当前连接</text>
-            <button class="test-request-btn" bindtap="testProductsRequest">测试产品 API</button>
+   
+    <button class="test-request-btn" bindtap="testProductsRequest">打印订单</button>
+    <button class="test-request-btn" bindtap="testPaperTypeSettings">测试纸张类型</button>
+    <button class="test-request-btn" bindtap="testPrinterStatus">测试打印机</button>
+
+    <!-- 已知设备列表 -->
+    <view wx:if="{{knownDevices.length > 0}}" class="known-devices-section">
+        <view class="known-devices-title">已知设备列表</view>
+        <view wx:for="{{knownDevices}}" wx:key="deviceId" class="device-card">
+            <view class="device-info">
+                <text class="device-name">{{item.name}}</text>
+                <text class="device-blename">{{item.blename}}</text>
+                <text class="device-status {{item.isDefault ? 'default-device' : ''}}">
+                    {{item.isDefault ? '默认设备' : '备用设备'}}
+                </text>
+                <text wx:if="{{item.lastConnected}}" class="last-connected">
+                    上次连接: {{item.lastConnected}}
+                </text>
+            </view>
+            <button wx:if="{{!connectionStatus}}" class="connect-device-btn" 
+                    bindtap="connectToSpecificDevice" data-device="{{item}}">
+                连接此设备
+            </button>
         </view>
     </view>
+      
 
     <!-- 产品列表 -->
     <view wx:if="{{products.length > 0}}" class="product-section">
