@@ -1,70 +1,20 @@
 <!--index.wxml-->
 <view class="demo">
     <view class="title">
-        <text></text>
-        <view class="namedevice">
-            <text>{{blename}}</text><text>{{deviceId}}</text>
-        </view>
-        <text bindtap="goBle"
-            class="blueconnect">{{blename ? "断开连接" : "蓝牙连接"}}</text>
-        <text wx:if="{{!connectionStatus && lastConnectedDevice}}" bindtap="reconnectToLastDevice"
-            class="reconnect-btn">快速重连</text>
-    </view>
-    
-    <!-- 连接状态显示 -->
-    <view class="status-section">
-        <view class="status-title">连接状态</view>
-        <view class="status-content">
-            <view class="status-item">
-                <text class="status-label">设备名称:</text>
-                <text class="status-value">{{blename || '未连接'}}</text>
-            </view>
-            <view class="status-item">
-                <text class="status-label">设备ID:</text>
-                <text class="status-value">{{deviceId || '未连接'}}</text>
-            </view>
-            <view class="status-item">
-                <text class="status-label">连接状态:</text>
-                <text class="status-value {{connectionStatus ? 'connected' : 'disconnected'}}">
-                    {{autoConnecting ? '自动连接中...' : (connectionStatus ? '已连接' : '未连接')}}
-                </text>
-            </view>
-            <view wx:if="{{lastConnectedDevice}}" class="status-item">
-                <text class="status-label">历史设备:</text>
-                <text class="status-value">{{lastConnectedDevice.blename}}</text>
-            </view>
-            <view wx:if="{{knownDevices.length > 0}}" class="status-item">
-                <text class="status-label">已知设备:</text>
-                <text class="status-value">{{knownDevices.length}} 台设备</text>
-            </view>
+        <text class="app-title">订单打印系统</text>
+        <view class="connection-info">
+            <text class="connection-status {{connectionStatus ? 'connected' : 'disconnected'}}">
+                {{connectionStatus ? '已连接: ' + blename : '未连接'}}
+            </text>
+            <text bindtap="goBle" class="bluetooth-btn">蓝牙设置</text>
         </view>
     </view>
 
    
-    <button class="test-request-btn" bindtap="testProductsRequest">打印订单</button>
-    <button class="test-request-btn" bindtap="testPaperTypeSettings">测试纸张类型</button>
-    <button class="test-request-btn" bindtap="testPrinterStatus">测试打印机</button>
+    <button class="test-request-btn" bindtap="testProductsRequest">查询订单</button>
 
-    <!-- 已知设备列表 -->
-    <view wx:if="{{knownDevices.length > 0}}" class="known-devices-section">
-        <view class="known-devices-title">已知设备列表</view>
-        <view wx:for="{{knownDevices}}" wx:key="deviceId" class="device-card">
-            <view class="device-info">
-                <text class="device-name">{{item.name}}</text>
-                <text class="device-blename">{{item.blename}}</text>
-                <text class="device-status {{item.isDefault ? 'default-device' : ''}}">
-                    {{item.isDefault ? '默认设备' : '备用设备'}}
-                </text>
-                <text wx:if="{{item.lastConnected}}" class="last-connected">
-                    上次连接: {{item.lastConnected}}
-                </text>
-            </view>
-            <button wx:if="{{!connectionStatus}}" class="connect-device-btn" 
-                    bindtap="connectToSpecificDevice" data-device="{{item}}">
-                连接此设备
-            </button>
-        </view>
-    </view>
+
+
       
 
     <!-- 产品列表 -->
@@ -73,10 +23,12 @@
         <view wx:for="{{products}}" wx:key="id" class="product-card">
             <view class="product-info">
                 <text class="product-name">产品名称：{{item.name}}</text>
-                <text class="product-slot">插槽：
+                <text class="product-slot">产品：
                     <text class="slot-link" bindtap="handleSlotClick" data-slot="{{item.slot}}">{{item.slot}}</text>
                 </text>
                 <text class="product-room" wx:if="{{item.room}}">房间：{{item.room}}</text>
+                <text class="product-notes" wx:if="{{item.notes}}">备注：{{item.notes}}</text>
+                <text class="product-phone" wx:if="{{item.phone}}">电话：{{item.phone}}</text>
                 <view class="product-address" wx:if="{{item.shippingAddress.address || item.shippingAddress.city}}">
                     <text class="address-label">地址：</text>
                     <text class="address-details">{{item.shippingAddress.address}} {{item.shippingAddress.city}} {{item.shippingAddress.postalCode}} {{item.shippingAddress.country}}</text>
@@ -87,10 +39,10 @@
         
     </view>
 
-    <!-- 插槽订单列表 -->
+    <!-- 产品订单列表 -->
     <view wx:if="{{slotOrders.length > 0}}" class="slot-order-section">
         <view class="slot-order-header">
-            <view class="slot-order-title">插槽 {{currentSlot}} 的订单（{{slotOrders.length}}）</view>
+            <view class="slot-order-title">产品 {{currentSlot}} 的订单（{{slotOrders.length}}）</view>
             <button class="print-all-btn" bindtap="printAllSlotOrders">打印全部订单</button>
         </view>
         <view wx:for="{{slotOrders}}" wx:key="id" class="order-card">
@@ -100,6 +52,8 @@
                 <text class="meta-row">创建时间：{{item.timestamps.createdAt}}</text>
                 <text class="meta-row">更新时间：{{item.timestamps.updatedAt}}</text>
                 <text class="meta-row">收货地址：{{item.shippingAddress.address}}+{{item.shippingAddress.room}}</text>
+                <text class="meta-row" wx:if="{{item.shippingAddress.notes}}">备注：{{item.shippingAddress.notes}}</text>
+                <text class="meta-row" wx:if="{{item.shippingAddress.phone}}">电话：{{item.shippingAddress.phone}}</text>
             </view>
             <view class="order-items-title">商品（{{item.orderItems.length}}）</view>
             <view class="order-items">

@@ -23,95 +23,46 @@ page {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.title .namedevice {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.title .namedevice text {
-  font-size: 14px;
+.app-title {
+  font-size: 20px;
+  font-weight: bold;
   color: #333;
 }
 
-.title .blueconnect {
+.connection-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+}
+
+.connection-status {
+  font-size: 24rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  background: #f5f5f5;
+}
+
+.connection-status.connected {
+  background: #e8f5e8;
+  color: #2e7d2e;
+}
+
+.connection-status.disconnected {
+  background: #fee;
+  color: #d32f2f;
+}
+
+.bluetooth-btn {
   color: #0497ff;
   font-weight: bold;
   padding: 8px 16px;
-  background: #f0f8ff;
-  border-radius: 4px;
-  border: 1px solid #0497ff;
-  margin-right: 8px;
-}
-
-.reconnect-btn {
-  color: #28a745;
-  font-weight: bold;
-  padding: 6px 12px;
-  background: linear-gradient(135deg, #d4edda, #c3e6cb);
-  border-radius: 4px;
-  border: 1px solid #28a745;
-  font-size: 12px;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  border-radius: 20px;
   transition: all 0.3s ease;
 }
 
-.reconnect-btn:active {
-  transform: scale(0.95);
-  background: linear-gradient(135deg, #c3e6cb, #b8dcc4);
-}
-
-/* 连接状态样式 */
-.status-section {
-  background: #fff;
-  border-radius: 8px;
-  padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.status-title {
-  font-size: 18px;
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 16px;
-  padding-left: 12px;
-  border-left: 4px solid #0497ff;
-}
-
-.status-content {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.status-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px;
-  background: #f8f9fa;
-  border-radius: 6px;
-}
-
-.status-label {
-  font-size: 14px;
-  color: #666;
-  font-weight: 500;
-}
-
-.status-value {
-  font-size: 14px;
-  color: #333;
-  font-weight: bold;
-}
-
-.status-value.connected {
-  color: #28a745;
-}
-
-.status-value.disconnected {
-  color: #dc3545;
-}
+/* Main content styles */
 
 /* 操作说明样式 */
 .instruction-section {
@@ -299,6 +250,27 @@ page {
   background: linear-gradient(135deg, #f8f4ff, #ede8ff);
   border-radius: 6px;
   border-left: 4px solid #6f42c1;
+}
+
+.product-notes {
+  font-size: 14px;
+  color: #28a745;
+  font-weight: 500;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #f0fff4, #e8f5e8);
+  border-radius: 6px;
+  border-left: 4px solid #28a745;
+  font-style: italic;
+}
+
+.product-phone {
+  font-size: 14px;
+  color: #fd7e14;
+  font-weight: 600;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #fff4e6, #ffe8cc);
+  border-radius: 6px;
+  border-left: 4px solid #fd7e14;
 }
 
 .product-address {
